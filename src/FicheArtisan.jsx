@@ -51,6 +51,11 @@ function FicheArtisan() {
       <div className="row g-4 mt-1">
         <div className="col-12 col-md-5">
           <div className="carte-artisan">
+            <img
+              src="/images/atelier-martin.jpg"
+              alt={artisan.nom}
+              className="img-fluid rounded mb-3"
+            />
             <p className="carte-note">★ {artisan.note} / 5</p>
             <p className="carte-texte">{artisan.Specialite?.nom_specialite}</p>
             <p className="carte-texte">{artisan.ville}</p>

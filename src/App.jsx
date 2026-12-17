@@ -5,6 +5,7 @@ import FicheArtisan from "./FicheArtisan.jsx";
 import NotFound from "./NotFound.jsx";
 import Footer from "./Footer.jsx";
 import PageEnConstruction from "./PageEnConstruction.jsx";
+import Categorie from "./Categorie.jsx";
 
 function App() {
   const [artisans, setArtisans] = useState([]);
@@ -47,10 +48,10 @@ function App() {
       </header>
 
       <nav style={{ background: "#f1f8fc", padding: "0.5rem", textAlign: "center" }}>
-        <a href="#" style={lienStyle}>Alimentation</a>
-        <a href="#" style={lienStyle}>Bâtiment</a>
-        <a href="#" style={lienStyle}>Fabrication</a>
-        <a href="#" style={lienStyle}>Services</a>
+        <Link to="/categorie/Alimentation" style={lienStyle}>Alimentation</Link>
+        <Link to="/categorie/Bâtiment" style={lienStyle}>Bâtiment</Link>
+        <Link to="/categorie/Fabrication" style={lienStyle}>Fabrication</Link>
+        <Link to="/categorie/Services" style={lienStyle}>Services</Link>
       </nav>
 
       <Routes>
@@ -96,6 +97,7 @@ function App() {
             </div>
           }
         />
+        <Route path="/categorie/:nom" element={<Categorie artisans={artisans} />} />
         <Route path="/mentions-legales" element={<PageEnConstruction titre="Mentions légales" />} />
         <Route path="/donnees-personnelles" element={<PageEnConstruction titre="Données personnelles" />} />
         <Route path="/accessibilite" element={<PageEnConstruction titre="Accessibilité" />} />

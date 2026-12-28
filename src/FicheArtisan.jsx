@@ -9,8 +9,8 @@ function FicheArtisan() {
   const [envoi, setEnvoi] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:3000/artisans/${id}`)
-      .then((res) => {
+  fetch(`https://api-artisans-wcba.onrender.com/artisans/${id}`)
+    .then((res) => {
         if (!res.ok) throw new Error();
         return res.json();
       })
@@ -26,7 +26,7 @@ function FicheArtisan() {
     e.preventDefault();
     setEnvoi("Envoi en cours...");
     try {
-      const res = await fetch(`http://localhost:3000/artisans/${id}/contact`, {
+     const res = await fetch(`https://api-artisans-wcba.onrender.com/artisans/${id}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formulaire),

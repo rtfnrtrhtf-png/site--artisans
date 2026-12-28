@@ -13,7 +13,7 @@ function App() {
   const [top, setTop] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/artisans")
+    fetch("https://api-artisans-wcba.onrender.com/artisans")
       .then((res) => {
         if (!res.ok) throw new Error("Réponse invalide");
         return res.json();
@@ -23,7 +23,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:3000/artisans/top")
+    fetch("https://api-artisans-wcba.onrender.com/artisans/top")
       .then((res) => res.json())
       .then((data) => setTop(data))
       .catch(() => setTop([]));
